@@ -159,7 +159,66 @@ public:
 
     // Division assignment operator (x /= y)
     BigInt& operator/=(const BigInt& other) {
-        // TODO: Implement this operator
+        if (other.number == "0") {
+            throw runtime_error("Division by zero");
+        }
+        bool sign = (isNegative != other.isNegative);
+        string remainder = "0";
+        string quotient = "";
+
+        for (int i = 0; i < number.length(); i++) {
+            if (remainder == "0") {
+                remainder = number.substr(i, 1);
+            }
+            else {
+                remainder += number[i];
+            }
+            while (remainder.length() > 1 && remainder[0] == '0') {
+                remainder.erase(0, 1);
+            }
+
+            int count = 0;
+
+            while (remainder.length() > other.number.length() ||
+                (remainder.length() == other.number.length() &&
+                    remainder >= other.number)) {
+
+                int borrow = 0;
+                int j = remainder.length() - 1;
+                int k = other.number.length() - 1;
+
+                while (j >= 0) {
+                    int digit1 = remainder[j] - '0' - borrow;
+                    int digit2 = 0;
+                    if (k >= 0) {
+                        digit2 = other.number[k] - '0';
+                    }
+
+                    if (digit1 < digit2) {
+                        digit1 += 10;
+                        borrow = 1;
+                    }
+                    else {
+                        borrow = 0;
+                    }
+                    remainder[j] = digit1 - digit2 + '0';
+                    j--;
+                    k--;
+                }
+
+                while (remainder.length() > 1 && remainder[0] == '0') {
+                    remainder.erase(0, 1);
+                }
+
+                count++;
+            }
+
+            quotient += (char)(count + '0');
+        }
+
+        number = quotient.empty() ? "0" : quotient;
+        isNegative = sign;
+        removeLeadingZeros();
         return *this;
     }
 

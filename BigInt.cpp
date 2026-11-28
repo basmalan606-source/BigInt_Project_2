@@ -153,7 +153,19 @@ public:
 
     // Multiplication assignment operator (x *= y)
     BigInt& operator*=(const BigInt& other) {
-        // TODO: Implement this operator
+        string result(number.length() + other.number.length(), '0');
+        for (int i = number.length() - 1; i >= 0; i--) {
+            for (int j = other.number.length() - 1; j >= 0; j--) {
+                int mul = (number[i] - '0') * (other.number[j] - '0');
+                int sum = mul + (result[i + j + 1] - '0');
+
+                result[i + j + 1] = sum % 10 + '0';
+                result[i + j] += sum / 10;
+            }
+        }
+        number = result;
+        isNegative = (isNegative != other.isNegative);
+        removeLeadingZeros();
         return *this;
     }
 
@@ -278,7 +290,7 @@ public:
 
     // Pre-increment operator (++x)
     BigInt& operator++() {
-        // TODO: Implement this operator
+        *this += BigInt(1);
         return *this;
     }
 

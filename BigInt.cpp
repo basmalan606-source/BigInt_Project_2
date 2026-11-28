@@ -298,7 +298,8 @@ public:
     // Post-decrement operator (x--)
     BigInt operator--(int) {
         BigInt temp;
-        // TODO: Implement this operator
+        temp = *this;
+        --(*this);
         return temp;
     }
 
